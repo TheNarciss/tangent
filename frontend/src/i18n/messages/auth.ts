@@ -85,6 +85,27 @@ const fr = {
   "terms.decline": "Décliner et se déconnecter",
   "terms.accepting": "Acceptation…",
   "terms.accept": "Accepter et continuer",
+
+  "connect.title": "Connecter {name} à Tangent ?",
+  "connect.account": "Compte Tangent : {email}",
+  "connect.canRead": "Pourra lire",
+  "connect.read1": "Tes comptes, soldes, prêts et transactions",
+  "connect.read2": "Tes placements, tes dépenses et les analyses de Tangent",
+  "connect.read3": "Ton profil (âge, foyer, revenu fiscal, objectif) et tes briefings",
+  "connect.canWrite": "Pourra modifier",
+  "connect.write1": "Ta liste de titres suivis et la catégorie d'une transaction",
+  "connect.cannot": "Ne pourra jamais",
+  "connect.never1":
+    "Passer un ordre, déplacer de l'argent, voir tes mots de passe ou tes accès bancaires",
+  "connect.warning":
+    "Ces données seront envoyées à {host}. N'accepte que si tu viens toi-même de lancer la connexion depuis Claude.",
+  "connect.warningLocal":
+    "Ces données seront envoyées à un programme sur cet ordinateur ({host}). N'accepte que si tu viens toi-même de lancer la connexion.",
+  "connect.approve": "Autoriser",
+  "connect.deny": "Refuser",
+  "connect.returning": "Retour vers Claude…",
+  "connect.failedTitle": "Connexion impossible",
+  "connect.backToApp": "Ouvrir Tangent",
 };
 
 const en: Record<keyof typeof fr, string> = {
@@ -170,6 +191,26 @@ const en: Record<keyof typeof fr, string> = {
   "terms.decline": "Decline and sign out",
   "terms.accepting": "Accepting…",
   "terms.accept": "Accept and continue",
+
+  "connect.title": "Connect {name} to Tangent?",
+  "connect.account": "Tangent account: {email}",
+  "connect.canRead": "Will be able to read",
+  "connect.read1": "Your accounts, balances, loans and transactions",
+  "connect.read2": "Your investments, your spending and Tangent's analyses",
+  "connect.read3": "Your profile (age, household, taxable income, goal) and your briefings",
+  "connect.canWrite": "Will be able to change",
+  "connect.write1": "Your watchlist and the category of a transaction",
+  "connect.cannot": "Will never be able to",
+  "connect.never1": "Place an order, move money, see your passwords or your bank credentials",
+  "connect.warning":
+    "This data will be sent to {host}. Accept only if you have just started the connection from Claude yourself.",
+  "connect.warningLocal":
+    "This data will be sent to a program on this computer ({host}). Accept only if you have just started the connection yourself.",
+  "connect.approve": "Allow",
+  "connect.deny": "Refuse",
+  "connect.returning": "Going back to Claude…",
+  "connect.failedTitle": "Could not connect",
+  "connect.backToApp": "Open Tangent",
 };
 
 export const auth = { fr, en };

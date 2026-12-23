@@ -1042,6 +1042,56 @@ export function deleteOAuthAccount(id: string): Promise<void> {
 }
 
 /* ────────────────────────────────────────────────────────────────────── */
+/*  Claude connector (ADR-040)                                            */
+/* ────────────────────────────────────────────────────────────────────── */
+
+export interface ConnectorConnection {
+  id: string;
+  client_name: string;
+  created_at: string;
+  last_used_at: string | null;
+}
+
+export interface ConnectorInfo {
+  /** The address to paste into Claude. */
+  url: string;
+  connections: ConnectorConnection[];
+}
+
+export interface ConnectRequest {
+  /** What the client calls itself: a claim, not a proof. */
+  client_name: string;
+  /** Where the answer goes, checked by the backend. */
+  returns_to: string;
+}
+
+export function fetchConnector(): Promise<ConnectorInfo> {
+  return http<ConnectorInfo>("/connector");
+}
+
+export function disconnectConnector(id: string): Promise<void> {
+  return http<void>(`/connector/connections/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+export function readConnectRequest(request: string): Promise<ConnectRequest> {
+  return http<ConnectRequest>("/connector/request", {
+    method: "POST",
+    body: JSON.stringify({ request }),
+  });
+}
+
+/** Say yes or no to Claude; the browser then follows `redirect_url`. */
+export function decideConnectRequest(
+  request: string,
+  approve: boolean,
+): Promise<{ redirect_url: string }> {
+  return http<{ redirect_url: string }>("/connector/decision", {
+    method: "POST",
+    body: JSON.stringify({ request, approve }),
+  });
+}
+
+/* ────────────────────────────────────────────────────────────────────── */
 /*  Terms acceptance (CGU + Privacy click-through)                        */
 /* ────────────────────────────────────────────────────────────────────── */
 

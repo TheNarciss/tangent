@@ -59,6 +59,22 @@ const fr = {
   "account.export.download": "Télécharger l'export",
   "account.export.failed": "Export impossible",
 
+  "account.connector.title": "Connecteur Claude",
+  "account.connector.desc":
+    "Pose tes questions à Claude sur ton patrimoine, tes dépenses et tes placements, depuis Claude lui-même.",
+  "account.connector.step1": "Copie cette adresse :",
+  "account.connector.step2":
+    "Dans Claude : Paramètres, Connecteurs, « Ajouter un connecteur personnalisé », puis colle-la.",
+  "account.connector.step3": "Clique sur « Connecter » et donne ton accord ici.",
+  "account.connector.copy": "Copier",
+  "account.connector.copied": "Copié",
+  "account.connector.loadFailed": "Impossible de charger les connexions.",
+  "account.connector.connections": "Connexions ouvertes",
+  "account.connector.since": "Depuis le {date}",
+  "account.connector.lastUsed": "utilisé le {date}",
+  "account.connector.neverUsed": "jamais utilisé",
+  "account.connector.disconnect": "Déconnecter",
+
   "account.adminSection.title": "Administration",
   "account.adminSection.desc":
     "Tout ce qui appelle le LLM à la demande, pour vérifier sans attendre la nuit. Chaque appel compte dans le budget du jour.",
@@ -148,6 +164,22 @@ const en: Record<keyof typeof fr, string> = {
   "account.export.preparing": "Preparing…",
   "account.export.download": "Download the export",
   "account.export.failed": "Export failed",
+
+  "account.connector.title": "Claude connector",
+  "account.connector.desc":
+    "Ask Claude about your wealth, your spending and your investments, from Claude itself.",
+  "account.connector.step1": "Copy this address:",
+  "account.connector.step2":
+    "In Claude: Settings, Connectors, “Add custom connector”, then paste it.",
+  "account.connector.step3": "Click “Connect” and give your consent here.",
+  "account.connector.copy": "Copy",
+  "account.connector.copied": "Copied",
+  "account.connector.loadFailed": "Could not load the connections.",
+  "account.connector.connections": "Open connections",
+  "account.connector.since": "Since {date}",
+  "account.connector.lastUsed": "last used {date}",
+  "account.connector.neverUsed": "never used",
+  "account.connector.disconnect": "Disconnect",
 
   "account.adminSection.title": "Administration",
   "account.adminSection.desc":

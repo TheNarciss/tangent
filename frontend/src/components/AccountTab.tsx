@@ -10,6 +10,7 @@ import {
   Trash2,
   Unlink,
 } from "lucide-react";
+import { ConnectorSection } from "@/components/ConnectorSection";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
@@ -62,6 +63,7 @@ export function AccountTab() {
       <LanguageSection />
       <PasswordSection />
       <OAuthSection />
+      <ConnectorSection />
       <AutoReviewSection />
       <ExportSection />
       <AdminSection />

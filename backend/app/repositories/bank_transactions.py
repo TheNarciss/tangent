@@ -289,6 +289,38 @@ async def list_recent_all_accounts(
     return [(tx, acc) for tx, acc in res.all()]
 
 
+async def search(
+    session: AsyncSession,
+    user_id: uuid.UUID,
+    *,
+    text: str | None = None,
+    category: str | None = None,
+    bank_account_id: uuid.UUID | None = None,
+    start_date: date | None = None,
+    end_date: date | None = None,
+    limit: int = 50,
+) -> list[tuple[BankTransaction, BankAccount]]:
+    """Transactions matching every filter given, across the user's accounts, newest first."""
+    stmt = (
+        select(BankTransaction, BankAccount)
+        .join(BankAccount, BankTransaction.bank_account_id == BankAccount.id)
+        .where(BankTransaction.user_id == user_id)
+        .order_by(BankTransaction.transaction_date.desc(), BankTransaction.id.desc())
+        .limit(limit)
+    )
+    if text:
+        stmt = stmt.where(BankTransaction.description.icontains(text, autoescape=True))
+    if category:
+        stmt = stmt.where(BankTransaction.category == category)
+    if bank_account_id is not None:
+        stmt = stmt.where(BankTransaction.bank_account_id == bank_account_id)
+    if start_date is not None:
+        stmt = stmt.where(BankTransaction.transaction_date >= start_date)
+    if end_date is not None:
+        stmt = stmt.where(BankTransaction.transaction_date <= end_date)
+    return [(tx, acc) for tx, acc in (await session.execute(stmt)).all()]
+
+
 # Accounts whose debits are day-to-day spending (transfers out of savings or
 # investment wrappers are not expenses).
 _SPENDING_ACCOUNT_TYPES = ("checking", "card", "joint")

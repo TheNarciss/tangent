@@ -67,3 +67,4 @@ Template : [`TEMPLATE.md`](./TEMPLATE.md).
 - [ADR-037](037-finverse-asian-banks.md) — Finverse : un troisième agrégateur pour les banques d'Asie
 - [ADR-038](038-amounts-in-euros-at-the-ecb-rate.md) — Les montants en devise comptent en euros, au cours de référence BCE
 - [ADR-039](039-the-phone-says-when-the-briefing-is-written.md) — Le téléphone prévient quand le briefing est écrit, et rien d'autre
+- [ADR-040](040-tangent-as-a-claude-connector.md) — Tangent est un connecteur Claude, en lecture, avec l'accord de la personne

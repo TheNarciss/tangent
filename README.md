@@ -66,6 +66,13 @@ If that resonates with one person and confuses ten, good. Tangent was built for 
 - Markdown output, sources cited, cost tracked per request
 - Does not say "diversification is important". Says "SPY fell 2.1 percent this week, here is what moved, here are the three things to actually look at"
 
+### Claude connector
+
+- Ask Claude about your own accounts, spending, portfolio and projections, from claude.ai, the mobile app or Claude Code
+- Add `https://<your-domain>/api/mcp` as a custom connector in Claude, sign in, approve. The address and the open connections are in the app, under "Mon compte"
+- Reads everything the screens show; writes only the watchlist and a transaction's category. No orders, no transfers
+- Details in `docs/adr/040-tangent-as-a-claude-connector.md`
+
 ### French fiscal context
 
 - PEA, Assurance Vie, CTO, livrets (A, LDDS, LEP) modeled with their actual rules

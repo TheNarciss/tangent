@@ -769,3 +769,65 @@ class FinverseConnection(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC), nullable=False
     )
+
+
+class ConnectorClient(Base):
+    """One Claude client that registered itself to use the connector (ADR-040).
+
+    `info` is the registration document (RFC 7591) as the MCP SDK reads it
+    back. `approved_at` is set the first time someone lets the client in; one
+    that nobody ever approved is dropped after a day.
+    """
+
+    __tablename__ = "connector_clients"
+
+    client_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    info: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC), nullable=False
+    )
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
+class ConnectorGrant(Base):
+    """One account that let one Claude client in (ADR-040).
+
+    The row lives through the whole connection: created with a single-use
+    code when the person approves, then holding the current pair of tokens.
+    Deleting it cuts the access on the spot. Only SHA-256 digests are stored.
+    """
+
+    __tablename__ = "connector_grants"
+    __table_args__ = (
+        UniqueConstraint("code_hash", name="uq_connector_grants_code_hash"),
+        UniqueConstraint("access_hash", name="uq_connector_grants_access_hash"),
+        UniqueConstraint("refresh_hash", name="uq_connector_grants_refresh_hash"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    client_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("connector_clients.client_id", ondelete="CASCADE"), nullable=False
+    )
+    code_hash: Mapped[str | None] = mapped_column(String(64), default=None)
+    code_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    code_challenge: Mapped[str] = mapped_column(String(128), nullable=False)
+    redirect_uri: Mapped[str] = mapped_column(Text, nullable=False)
+    redirect_uri_explicit: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    access_hash: Mapped[str | None] = mapped_column(String(64), default=None)
+    access_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), default=None
+    )
+    refresh_hash: Mapped[str | None] = mapped_column(String(64), default=None)
+    refresh_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), default=None
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC), nullable=False
+    )
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)

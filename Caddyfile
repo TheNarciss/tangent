@@ -12,6 +12,10 @@
         path /auth/enablebanking/*
         path /auth/finverse/*
         path /webhooks/powens
+        # Claude looks for the connector's OAuth documents at the root of the
+        # domain: RFC 8414 and RFC 9728 leave no choice (ADR-040).
+        path /.well-known/oauth-authorization-server/*
+        path /.well-known/oauth-protected-resource/*
     }
 
     handle @api {

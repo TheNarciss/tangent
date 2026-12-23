@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-
 
 import { fetchTermsVersion, useCurrentUser } from "@/api";
 import { t, useLocale } from "@/i18n";
+import { clearConnectRequest, pendingConnectRequest } from "@/lib/connect";
 import { useProfileSync } from "@/lib/profile-sync";
 import { NativeGate } from "@/native/NativeGate";
 import { syncPushOnLaunch } from "@/native/push";
@@ -17,6 +18,7 @@ import { Accounts } from "@/components/Accounts";
 import { AddBankButton } from "@/components/AddBankButton";
 import { AuthScreen } from "@/components/auth/AuthScreen";
 import { UserMenu } from "@/components/auth/UserMenu";
+import { ConnectClaude } from "@/components/ConnectClaude";
 import { Dashboard } from "@/components/Dashboard";
 import {
   EnableBankingCallbackHandler,
@@ -49,6 +51,9 @@ function Gate() {
   // is re-read, including the ones computed outside hooks. The URL keeps the place.
   const locale = useLocale();
   useProfileSync(!!auth.data);
+  const navigate = useNavigate();
+  // Read on every render: signing in may leave for Google and come back on another URL.
+  const connectRequest = pendingConnectRequest(useLocation());
 
   // The phone: a sign-in finished in the system browser comes back as a tangent:// URL.
   useEffect(() => listenForAppReturn(qc, (e) => window.alert(e.message)), [qc]);
@@ -81,6 +86,20 @@ function Gate() {
   const currentTermsVersion = termsVersionQuery.data?.version;
   if (currentTermsVersion && auth.data.terms_version_accepted !== currentTermsVersion) {
     return <TermsGate key={locale} user={auth.data} />;
+  }
+
+  if (connectRequest) {
+    return (
+      <ConnectClaude
+        key={locale}
+        request={connectRequest}
+        email={auth.data.email}
+        onLeave={() => {
+          clearConnectRequest();
+          navigate(NAV_PATHS.overview, { replace: true });
+        }}
+      />
+    );
   }
 
   return <Shell key={locale} />;

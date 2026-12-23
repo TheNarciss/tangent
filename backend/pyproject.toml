@@ -35,6 +35,8 @@ dependencies = [
     # ─ LLM (Phase 3 - ADR-015) ─
     "anthropic>=0.40",
     "tenacity>=8.0",         # Claude SDK pour les portfolio reviews
+    # ─ Connecteur Claude (ADR-040) ─
+    "mcp>=2.4,<3",             # serveur MCP + OAuth
     # ─ Scheduler (Phase 3 - ADR-018 nightly reviews) ─
     "apscheduler>=3.10.4",     # Async cron scheduler for nightly batches (PR #C)
 ]

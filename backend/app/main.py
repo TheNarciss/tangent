@@ -34,6 +34,7 @@ from .auth.oauth_router import (
     build_google_login_router,
     is_oauth_configured,
 )
+from .connector import server as connector_server
 from .db import ping as db_ping
 from .db.init_db import init_db
 from .errors import AppError
@@ -42,6 +43,7 @@ from .routers import (
     accounts,
     admin,
     analysis,
+    connector,
     dashboard,
     devices,
     enablebanking,
@@ -82,7 +84,8 @@ async def lifespan(_: FastAPI):
     logger.info("APScheduler started (nightly reviews pipeline)")
 
     try:
-        yield
+        async with connector_server.running():
+            yield
     finally:
         scheduler.shutdown(wait=False)
         logger.info("APScheduler stopped")
@@ -100,6 +103,7 @@ _AUTH_RATE_LIMITS = {
     "/auth/password-reset/request": (3, 3600),
     "/auth/password-reset/verify": (10, 3600),
     "/auth/password-reset/confirm": (5, 3600),
+    "/api/connector/register": (30, 3600),  # open to anyone by design (ADR-040)
 }
 _attempts: dict[tuple[str, str], list[float]] = defaultdict(list)
 
@@ -373,6 +377,10 @@ app.include_router(oauth_accounts.router, prefix="/api")
 app.include_router(export.router, prefix="/api")
 app.include_router(reviews.router, prefix="/api")
 app.include_router(verdicts.router, prefix="/api")
+
+# ─── Claude connector (MCP + OAuth, ADR-040) ──────────────────────────────
+app.include_router(connector.router, prefix="/api")
+app.router.routes.extend(connector_server.routes())
 
 
 # ─── Exception handlers ───────────────────────────────────────────────────
